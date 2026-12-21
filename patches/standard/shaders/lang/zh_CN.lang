@@ -1,4 +1,4 @@
-# BSL 10.1.8 非官方简体中文语言补丁；原作者 Capt Tatsu
+# BSL 10.1.10 非官方简体中文语言补丁；原作者 Capt Tatsu
 profile.MINIMUM=最低
 profile.LOW=低
 profile.MEDIUM=中
@@ -72,8 +72,8 @@ screen.CG_B=蓝色通道
 screen.CG_T=色彩叠加
 screen.ANTIALIASING=抗锯齿
 screen.EXTRAS=附加效果
-option.ABOUT=BSL v10.1.8
-option.ABOUT.comment=BSL 10.1.8，原作者 Capt Tatsu. 官网：capttatsu.com. 非官方简体中文补丁，仅翻译设置与说明.
+option.ABOUT=BSL v10.1.10
+option.ABOUT.comment=BSL 10.1.10，原作者 Capt Tatsu. 官网：capttatsu.com. 非官方简体中文补丁，仅翻译设置与说明.
 value.ABOUT.0=作者：Capt Tatsu
 option.SHADOW=实时阴影
 option.SHADOW.comment=启用随日月位置与物体变化的实时阴影，是本包立体感的主要来源.

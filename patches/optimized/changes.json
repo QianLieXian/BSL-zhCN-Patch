@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "base_version": "10.1.8",
+  "base_version": "10.1.10",
   "official_download": "https://capttatsu.com/bslshaders/download.html",
-  "official_modrinth_version": "https://modrinth.com/shader/bsl-shaders/version/Y68yiql9",
+  "official_modrinth_version": "https://modrinth.com/shader/bsl-shaders/version/7va59jcf",
   "files": [
     {
       "path": "lib/settings.glsl",
@@ -201,8 +201,8 @@
     },
     {
       "path": "lib/reflections/raytrace.glsl",
-      "base_sha256": "f1ddde3723110de60fd5f30d3bee60b2f48528fc18b94c3861bf85f199094d14",
-      "patched_sha256": "b408b4e0e13653892148dcbfc66f37b6c948f35d47ddf7b300db04bbbf2d59c6",
+      "base_sha256": "93aab19dc8901a9bcd100b088cf7afa3b78e22252c6ef61ec0b344296dc675b6",
+      "patched_sha256": "6591292a4a4a39daf4fcbfd56f455792fc73d904506130c15a8d2233cc11e0ab",
       "ops": [
         {
           "start": 51,
@@ -213,8 +213,8 @@
           ]
         },
         {
-          "start": 92,
-          "end": 94,
+          "start": 94,
+          "end": 96,
           "lines": [
             "\t// 上一帧重投影，算法来自 Chocapic13",
             "\t// 对 Voxy 区块强制使用重投影"
@@ -376,8 +376,8 @@
     },
     {
       "path": "lang/en_US.lang",
-      "base_sha256": "ea0819802e74b15b098a161a59cc99fb84e14793be7359f6b54315a12aa882c4",
-      "patched_sha256": "abb07be2ecf06d2c3ff31cc105da541564c5da8b5fcf24cbc11768d49aa695ab",
+      "base_sha256": "2ac448965449a84afba663a4878984411730bf184b5f6cffce935c7f9d95798c",
+      "patched_sha256": "25c1b37f4c37208b0aa055acf99752a782c4d56747c2927ad3e77e5a4db0214b",
       "ops": [
         {
           "start": 1180,

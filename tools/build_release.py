@@ -4,7 +4,7 @@ import hashlib, json, zipfile
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / 'dist'
-VERSION = 'v0.1.0'
+VERSION = 'v0.1.1'
 
 def language(path):
     rows = [row for row in path.read_text(encoding='utf-8').splitlines()
@@ -20,8 +20,8 @@ def build():
     archives = []
     counts = {}
     for mode, name in [
-        ('standard', f'BSL_10.1.8_zhCN_Overlay_{VERSION}.zip'),
-        ('optimized', f'BSL_10.1.8_zhCN_1070Ti_ModPatch_{VERSION}.zip')
+        ('standard', f'BSL_10.1.10_zhCN_Overlay_{VERSION}.zip'),
+        ('optimized', f'BSL_10.1.10_zhCN_1070Ti_ModPatch_{VERSION}.zip')
     ]:
         patch = REPO / 'patches' / mode
         counts[mode] = language(patch / 'shaders/lang/zh_CN.lang')
@@ -49,11 +49,13 @@ def build():
     (OUT / 'SHA256SUMS.txt').write_text(sums, encoding='utf-8')
     prior_path = REPO / 'docs/validation.json'
     prior = json.loads(prior_path.read_text(encoding='utf-8')) if prior_path.exists() else {}
-    report = {'base_version': 'BSL 10.1.8', 'patch_version': VERSION, 'language': counts,
+    if prior.get('base_version') != 'BSL 10.1.10' or prior.get('patch_version') != VERSION:
+        prior = {}
+    report = {'base_version': 'BSL 10.1.10', 'patch_version': VERSION, 'language': counts,
               'checks': ['No duplicate language keys', 'All options have Chinese tooltips',
                          'ZIP CRC passed', 'No upstream source files or textures in release ZIPs',
                          'Windows PowerShell 5.1 installer generated matching repaired files',
-                         'Installer refused existing output and modified upstream files'],
+                         'Installer refused existing output and 10.1.8 input'],
               'runtime_reload_confirmed': prior.get('runtime_reload_confirmed', False),
               'controlled_fps_comparison': False}
     for key in ['runtime_profiles_confirmed', 'runtime_dimension_confirmed', 'runtime_evidence']:

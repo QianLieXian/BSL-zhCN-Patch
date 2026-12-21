@@ -1,6 +1,6 @@
 {
-  "base_version": "BSL 10.1.8",
-  "patch_version": "v0.1.0",
+  "base_version": "BSL 10.1.10",
+  "patch_version": "v0.1.1",
   "language": {
     "standard": {
       "entries": 1058,
@@ -17,14 +17,8 @@
     "ZIP CRC passed",
     "No upstream source files or textures in release ZIPs",
     "Windows PowerShell 5.1 installer generated matching repaired files",
-    "Installer refused existing output and modified upstream files"
+    "Installer refused existing output and 10.1.8 input"
   ],
-  "runtime_reload_confirmed": true,
-  "controlled_fps_comparison": false,
-  "runtime_profiles_confirmed": [
-    "GTX1070TI_BALANCED",
-    "GTX1070TI_FAST"
-  ],
-  "runtime_dimension_confirmed": "minecraft:overworld",
-  "runtime_evidence": "Game log: pipeline creation completed; no further preprocessing or shader compilation errors after repaired reloads"
+  "runtime_reload_confirmed": false,
+  "controlled_fps_comparison": false
 }

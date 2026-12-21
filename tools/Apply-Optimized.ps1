@@ -22,7 +22,7 @@ function Read-Normalized([string]$Path) {
 if (-not $SourceZip) {
     Add-Type -AssemblyName System.Windows.Forms
     $dialog = New-Object Windows.Forms.OpenFileDialog
-    $dialog.Title = '选择从官网下载的 BSL 10.1.8 原版 ZIP'
+    $dialog.Title = '选择从官网下载的 BSL 10.1.10 原版 ZIP'
     $dialog.Filter = 'BSL 光影 ZIP (*.zip)|*.zip'
     if ($dialog.ShowDialog() -ne [Windows.Forms.DialogResult]::OK) { Write-Host '已取消。'; exit 0 }
     $SourceZip = $dialog.FileName
@@ -30,14 +30,14 @@ if (-not $SourceZip) {
 }
 $SourceZip = (Resolve-Path -LiteralPath $SourceZip).Path
 if (-not $OutputZip) {
-    $OutputZip = Join-Path (Split-Path -Parent $SourceZip) 'BSL_v10.1.8_zhCN_1070Ti.zip'
+    $OutputZip = Join-Path (Split-Path -Parent $SourceZip) 'BSL_v10.1.10_zhCN_1070Ti.zip'
 }
 $OutputZip = [IO.Path]::GetFullPath($OutputZip)
 if ([string]::Equals($SourceZip, $OutputZip, [StringComparison]::OrdinalIgnoreCase)) { throw '输出路径不能与原版 ZIP 相同。' }
 if (Test-Path -LiteralPath $OutputZip) { throw "输出文件已存在，请先改名保存或指定新的输出路径：$OutputZip" }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $OutputZip) -PathType Container)) { throw '输出目录不存在。' }
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.format -ne 1 -or $manifest.base_version -ne '10.1.8') { throw '补丁清单格式或基础版本不正确。' }
+if ($manifest.format -ne 1 -or $manifest.base_version -ne '10.1.10') { throw '补丁清单格式或基础版本不正确。' }
 $tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $tempRoot = [IO.Path]::GetFullPath((Join-Path $tempBase ('BSL-zhCN-' + [Guid]::NewGuid().ToString('N'))))
 if (-not $tempRoot.StartsWith($tempBase, [StringComparison]::OrdinalIgnoreCase)) { throw '临时路径检查失败。' }
@@ -64,7 +64,7 @@ try {
         if (-not $path.StartsWith($shaderRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw '补丁路径检查失败。' }
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "原包缺少文件：$($file.path)" }
         $text = Read-Normalized $path
-        if ((Get-TextHash $text) -ne $file.base_sha256) { throw "基础文件不匹配：$($file.path)。仅支持官方 BSL 10.1.8；请重新下载原版，不要使用已有魔改。" }
+        if ((Get-TextHash $text) -ne $file.base_sha256) { throw "基础文件不匹配：$($file.path)。仅支持官方 BSL 10.1.10；请重新下载原版，不要使用已有魔改。" }
         $texts[$file.path] = $text
     }
     $utf8 = New-Object Text.UTF8Encoding($false)
