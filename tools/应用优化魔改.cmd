@@ -1,7 +1,16 @@
 @echo off
-chcp 65001 >nul
-echo BSL 10.1.10 简体中文优化魔改补丁
-echo 请在随后弹出的窗口中选择官方原版 ZIP。
+setlocal DisableDelayedExpansion
+if "%~1"=="" goto picker
+if "%~2"=="" goto dragged
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Apply-Optimized.ps1" -SourceZip "%~1" -OutputZip "%~2"
+exit /b %errorlevel%
+:dragged
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Apply-Optimized.ps1" -SourceZip "%~1"
+goto done
+:picker
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Apply-Optimized.ps1"
-if errorlevel 1 echo 安装失败。请查看上面的错误说明；原版 ZIP 保留不变。
+:done
+set "result=%errorlevel%"
+if not "%result%"=="0" echo Patch failed. The original BSL ZIP was not modified.
 pause
+exit /b %result%

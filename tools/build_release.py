@@ -4,7 +4,7 @@ import hashlib, json, zipfile
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / 'dist'
-VERSION = 'v0.1.1'
+VERSION = 'v0.1.2'
 
 def language(path):
     rows = [row for row in path.read_text(encoding='utf-8').splitlines()
@@ -54,8 +54,7 @@ def build():
     report = {'base_version': 'BSL 10.1.10', 'patch_version': VERSION, 'language': counts,
               'checks': ['No duplicate language keys', 'All options have Chinese tooltips',
                          'ZIP CRC passed', 'No upstream source files or textures in release ZIPs',
-                         'Windows PowerShell 5.1 installer generated matching repaired files',
-                         'Installer refused existing output and 10.1.8 input'],
+                         'Patch-only archive layout and entry point names verified'],
               'runtime_reload_confirmed': prior.get('runtime_reload_confirmed', False),
               'controlled_fps_comparison': False}
     for key in ['runtime_profiles_confirmed', 'runtime_dimension_confirmed', 'runtime_evidence']:

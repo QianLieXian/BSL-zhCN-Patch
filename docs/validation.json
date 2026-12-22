@@ -1,6 +1,6 @@
 {
   "base_version": "BSL 10.1.10",
-  "patch_version": "v0.1.1",
+  "patch_version": "v0.1.2",
   "language": {
     "standard": {
       "entries": 1058,
@@ -16,8 +16,7 @@
     "All options have Chinese tooltips",
     "ZIP CRC passed",
     "No upstream source files or textures in release ZIPs",
-    "Windows PowerShell 5.1 installer generated matching repaired files",
-    "Installer refused existing output and 10.1.8 input"
+    "Patch-only archive layout and entry point names verified"
   ],
   "runtime_reload_confirmed": false,
   "controlled_fps_comparison": false
